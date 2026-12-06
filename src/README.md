@@ -2,6 +2,7 @@
 
 | Percorso | Dove va | Note |
 |----------|---------|------|
+| `attiny/OGN_Attiny_v1_7_5_diag3/OGN_Attiny_v1_7_5_diag3.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Registratore di volo: a ogni giro scrive nei registri 0x0B-0x0D del DS3231 minuti letti, ADC/4, motivo dell'apertura e ora dell'allarme. Dopo la prova tornare alla 1.7.5. |
 | `attiny/OGN_Attiny_v1_7_5_diag2/OGN_Attiny_v1_7_5_diag2.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Come la diag, piu: motivo del taglio in silenzio (0x04), marker di riavvio dell'ATtiny (0x05) e scrittura con 3 tentativi. Dopo la prova tornare alla 1.7.5. |
 | `attiny/OGN_Attiny_v1_7_5_diag/OGN_Attiny_v1_7_5_diag.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Come la 1.7.5; quando apre il rele per batteria o ora fuori finestra scrive il motivo nei registri 0x0B-0x0D del DS3231 (`sudo i2cdump -y 1 0x68 b \| head -2`). Da usare per capire tagli inattesi, poi tornare alla 1.7.5. |
 | `attiny/OGN_Attiny_v1_7_5/OGN_Attiny_v1_7_5.ino` | ATtiny85 Digispark (Arduino IDE) | **Da caricare dal 28 nov 2026.** Come la 1.7.4, cambia solo `SOGLIA_BATT_ON` 332 -> 350 (~11,4 V): evita il ciclo avvio/taglio a pacco scarico. |
