@@ -1,7 +1,8 @@
 #!/bin/bash
-# install.sh v1.9 - installa su Raspberry Pi 3A+ (Bookworm) tutto quello che e' nel repository:
+# install.sh v1.10 - installa su Raspberry Pi 3A+ (Bookworm) tutto quello che e' nel repository:
 #   ogn-boot-setup (ora DS3231 + spegnimento serale), calc_sunset, monitor_batteria,
 #   stato (riepilogo mattutino), bme280_log, ds3231_log, cron e logrotate.
+# v1.10: opzione --serial on: prepara la seriale per la HAT SIM7080G (enable_uart=1 e dtoverlay=disable-bt in config.txt, console seriale tolta da cmdline.txt, serial-getty disattivato; serve un riavvio). Se omessa non cambia nulla.
 # v1.9: opzione --guardia on|prova|off: ogn-batteria-guardia.py v1.3 (spegnimento pulito a batteria bassa con l'allarme del DS3231, cron ogni minuto e @reboot); se omessa e' attiva con SCHEDULE=on.
 # v1.8 (+ --sim-plmn): ogn-rtc-ora (ora del DS3231 nell'orologio di sistema all'avvio, prima della rete e prima di ogn-sim).
 # v1.7: opzione --sim off|auto|always (+ --sim-apn): collegamento a internet via SIM7080G con PPP (ogn_sim.py, ogn-sim.service, /etc/default/ogn-sim, chat e peer di pppd).
@@ -29,6 +30,7 @@
 #   --sim-plmn CODICE             operatore da preferire, MCC+MNC (es. 22210 = Vodafone IT; consigliato con la SIM Simbase)
 #   --guardia on|prova|off        spegnimento pulito a batteria bassa (ogn-batteria-guardia.py): prova = solo log, off = tolto. Se omessa: on con SCHEDULE=on,
 #                                 altrimenti non installato; un valore gia' impostato in /etc/default/ogn-boot-setup non viene cambiato
+#   --serial on                   prepara /dev/serial0 per la HAT SIM (UART abilitato, Bluetooth disattivato, nessuna console sulla seriale); serve un riavvio (non cambia se omessa)
 #   --branch NOME                 ramo del repository (default rpi-bookworm-3a-plus)
 #   --local CARTELLA              usa i file di una copia locale invece di scaricarli
 #   --no-system                   non tocca apt, systemctl, timezone, config.txt (per i test)
@@ -45,6 +47,7 @@ HWWD=""
 SIM=""
 SIM_APN=simbase
 SIM_PLMN=
+SERIAL=""
 LOCAL=""
 NOSYSTEM=0
 DESTDIR=${DESTDIR:-}
@@ -61,10 +64,11 @@ while [ $# -gt 0 ]; do
     --sim)      SIM=$2; shift 2;;
     --sim-apn)  SIM_APN=$2; shift 2;;
     --sim-plmn) SIM_PLMN=$2; shift 2;;
+    --serial)   SERIAL=$2; shift 2;;
     --branch)   BRANCH=$2; shift 2;;
     --local)    LOCAL=$2; shift 2;;
     --no-system) NOSYSTEM=1; shift;;
-    -h|--help)  sed -n '2,33p' "$0"; exit 0;;
+    -h|--help)  sed -n '2,35p' "$0"; exit 0;;
     *) echo "Opzione sconosciuta: $1 (usa --help)"; exit 1;;
   esac
 done
@@ -75,6 +79,7 @@ case "$WATCHDOG" in ""|off|prova|on) ;; *) echo "--watchdog: off, prova oppure o
 case "$GUARDIA" in ""|off|prova|on) ;; *) echo "--guardia: off, prova oppure on"; exit 1;; esac
 case "$HWWD" in ""|on|off) ;; *) echo "--hw-watchdog: on oppure off"; exit 1;; esac
 case "$SIM" in ""|off|auto|always) ;; *) echo "--sim: off, auto oppure always"; exit 1;; esac
+case "$SERIAL" in ""|on) ;; *) echo "--serial: solo on"; exit 1;; esac
 case "$SIM_PLMN" in ""|[0-9][0-9][0-9][0-9][0-9]|[0-9][0-9][0-9][0-9][0-9][0-9]) ;; *) echo "--sim-plmn: 5 o 6 cifre (MCC+MNC, es. 22210)"; exit 1;; esac
 case "$SIM_APN" in *[!A-Za-z0-9._-]*|"") echo "--sim-apn: solo lettere, numeri, punto, trattino"; exit 1;; esac
 
@@ -86,6 +91,28 @@ info() { printf '   %s\n' "$*"; }
 warn() { printf '   [!!] %s\n' "$*"; }
 
 [ "$NOSYSTEM" -eq 1 ] || [ "$(id -u)" -eq 0 ] || { echo "Lancia con sudo: sudo bash $0 $*"; exit 1; }
+
+
+# Prepara la seriale della Pi per la HAT SIM7080G: UART del chip abilitato e dato al PL011 (/dev/serial0 -> ttyAMA0, Bluetooth
+# disattivato), nessuna console di login sulla seriale. Idempotente; i file cambiati vengono salvati come .bak-AAAAMMGG-HHMM.
+configura_seriale() {   # configura_seriale <config.txt> <cmdline.txt>
+  local cfg=$1 cmd=$2 cambiato=0
+  if grep -qE '^[[:space:]]*enable_uart=1' "$cfg"; then info "enable_uart=1 gia' presente"
+  else cp -p "$cfg" "$cfg.bak-$STAMP"; printf '\nenable_uart=1\n' >> "$cfg"; info "aggiunto enable_uart=1 in $cfg"; cambiato=1; fi
+  if grep -qE '^[[:space:]]*dtoverlay=(disable-bt|miniuart-bt)' "$cfg"; then info "dtoverlay disable-bt/miniuart-bt gia' presente"
+  else [ -e "$cfg.bak-$STAMP" ] || cp -p "$cfg" "$cfg.bak-$STAMP"; printf 'dtoverlay=disable-bt\n' >> "$cfg"; info "aggiunto dtoverlay=disable-bt in $cfg (Bluetooth spento)"; cambiato=1; fi
+  if [ -f "$cmd" ] && grep -qE 'console=(serial0|ttyAMA0|ttyS0),[0-9]+' "$cmd"; then
+    cp -p "$cmd" "$cmd.bak-$STAMP"
+    sed -i -E -e 's/[[:space:]]*console=(serial0|ttyAMA0|ttyS0),[0-9]+//g' -e 's/^[[:space:]]+//' "$cmd"
+    info "tolta la console seriale da $cmd"; cambiato=1
+  else info "nessuna console seriale in $cmd"; fi
+  if [ "$NOSYSTEM" -eq 0 ]; then
+    systemctl disable --now serial-getty@ttyAMA0.service serial-getty@ttyS0.service >/dev/null 2>&1 || true
+    info "serial-getty disattivato"
+  fi
+  [ "$cambiato" -eq 1 ] && warn "serve un riavvio: poi /dev/serial0 deve puntare a ttyAMA0 (ls -l /dev/serial0)"
+  return 0
+}
 
 # --- 0. Controlli sul sistema ----------------------------------------------
 say "Controlli"
@@ -124,6 +151,10 @@ if [ "$NOSYSTEM" -eq 0 ]; then
   grep -qE '^dtoverlay=i2c-rtc' "$CFG" && warn "dtoverlay=i2c-rtc attivo in $CFG: va commentato, e' in conflitto con l'ATtiny"
   grep -qx 'i2c-dev' /etc/modules-load.d/i2c.conf 2>/dev/null || { mkdir -p /etc/modules-load.d; echo i2c-dev >> /etc/modules-load.d/i2c.conf; }
   timedatectl set-timezone Europe/Rome && info "fuso orario: Europe/Rome"
+  if [ "$SERIAL" = on ]; then
+    say "Seriale per la HAT SIM"
+    configura_seriale "$CFG" "$(dirname "$CFG")/cmdline.txt"
+  fi
 fi
 
 # --- 2. File ----------------------------------------------------------------
