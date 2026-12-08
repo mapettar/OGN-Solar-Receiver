@@ -1,0 +1,7 @@
+__pycache__/
+*.pkl
+prova-*.png
+layout/mcucco-ogn.kicad_pcb
+layout/mcucco-ogn-easyeda.zip
+layout/layout-preview.png
+layout/stampa-1a1.pdf
