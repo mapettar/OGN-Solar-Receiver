@@ -24,8 +24,8 @@ Scheda per la stazione OGN solare: traslatore BSS138, due INA219, BME280, CN3722
 - `layout/` generatore Python (`build.py`, `export.py`, `recheck.py`...); `PACCO=v15 BSS=v16 python3 build.py && PACCO=v15 BSS=v16 python3 export.py` genera la v1.6
 - Rotazioni da correggere nel PickAndPlace per JLCPCB: Q1 180°, R1, R2, R3, R4, C2 90° (EasyEDA riporta 0° per tutti)
 
-## BSS138 sulla v1.3 ordinata: va montato capovolto
-Sul PCB v1.3 la fila LV è in alto e la HV in basso, ma sul modulo (lato componenti, scritta leggibile) la HV è in alto e la LV in basso. Quindi il modulo si monta **capovolto, dal lato inferiore** della scheda: i pin infilati dal basso verso l'alto, il modulo resta ~2,5 mm sotto il PCB (plastica dei pin). Controllare che i 4 pioli di stampa 3D lascino lo spazio e isolare il modulo dalla massa inferiore con un po' di nastro Kapton. Verifica prima di saldare: continuità tra il pin LV del modulo e il pad +3V3 (U2.3) e tra HV e +5V.
+## BSS138 sulla v1.3 ordinata: va montato capovolto, SOPRA la scheda
+Sul PCB v1.3 la fila LV è in alto e la HV in basso, ma sul modulo (lato componenti, scritta leggibile) la HV è in alto e la LV in basso. Il modulo si monta quindi **capovolto, sul lato superiore del PCB**: i componenti SMD del modulo rivolti verso la scheda, i pin lunghi (che escono dalla faccia con i componenti) infilati nei fori dall'alto, la plastica dei pin che lascia circa 2,5 mm di distanza. Dall'alto si vede il retro del modulo con la fila LV in alto e il pin 1 a sinistra, come i fori. Sotto il modulo ci sono R7 e R8 (0805, bassi), nessun ostacolo. Verifica dopo la saldatura: continuità tra il pin LV del modulo e +3V3 (pin 3 di U2) e tra HV e +5V (morsetto U1).
 
 ## Vista 3D (promemoria per il montaggio v1.3)
 `3d/pcb3d-v1.3-vista1.png` e `vista2.png`: scheda con i componenti montati (moduli INA219 e BME280 saldati, BSS138 piatto, Digispark e DS3231 su zoccolo, CN3722 sollevato). Quote dei moduli indicative, cavi non disegnati. Generate da `layout/texture3d.py` + `layout/render3d.py`.
