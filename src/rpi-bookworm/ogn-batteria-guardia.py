@@ -4,7 +4,7 @@
 # Problema: a batteria bassa l'ATtiny apre il rele (circa 9,6 V) senza avvisare la Pi: taglio brusco, rischio per la SD.
 # L'ATtiny non puo' dire niente alla Pi, ma legge l'ALLARME del DS3231 (registri 0x07-0x09) e taglia a quell'ora.
 # Questo script, lanciato dal cron, fa lo stesso lavoro della sera: scrive nell'allarme "ora + 3 minuti" e
-# poi esegue 'shutdown -h now'. L'ATtiny taglia a Pi gia' ferma. Lo sketch v1.7.4 non va toccato.
+# poi esegue 'shutdown -h now'. L'ATtiny taglia a Pi gia' ferma. Lo sketch v1.7.5 non va toccato.
 #
 # Due modi:
 #   ogn-batteria-guardia.py           controllo periodico (cron ogni minuto): pacco sotto BATTERIA_SOGLIA_V per

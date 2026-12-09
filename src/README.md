@@ -2,13 +2,7 @@
 
 | Percorso | Dove va | Note |
 |----------|---------|------|
-| `attiny/OGN_Attiny_v1_7_5_diag3/OGN_Attiny_v1_7_5_diag3.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Registratore di volo: a ogni giro scrive nei registri 0x0B-0x0D del DS3231 minuti letti, ADC/4, motivo dell'apertura e ora dell'allarme. Dopo la prova tornare alla 1.7.5. |
-| `attiny/OGN_Attiny_v1_7_5_diag2/OGN_Attiny_v1_7_5_diag2.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Come la diag, piu: motivo del taglio in silenzio (0x04), marker di riavvio dell'ATtiny (0x05) e scrittura con 3 tentativi. Dopo la prova tornare alla 1.7.5. |
-| `attiny/OGN_Attiny_v1_7_5_diag/OGN_Attiny_v1_7_5_diag.ino` | ATtiny85 Digispark (Arduino IDE) | **Solo diagnostica (6 dic 2026).** Come la 1.7.5; quando apre il rele per batteria o ora fuori finestra scrive il motivo nei registri 0x0B-0x0D del DS3231 (`sudo i2cdump -y 1 0x68 b \| head -2`). Da usare per capire tagli inattesi, poi tornare alla 1.7.5. |
 | `attiny/OGN_Attiny_v1_7_5/OGN_Attiny_v1_7_5.ino` | ATtiny85 Digispark (Arduino IDE) | **Da caricare dal 28 nov 2026.** Come la 1.7.4, cambia solo `SOGLIA_BATT_ON` 332 -> 350 (~11,4 V): evita il ciclo avvio/taglio a pacco scarico. |
-| `attiny/OGN_Attiny_v1_7_4/OGN_Attiny_v1_7_4.ino` | ATtiny85 Digispark (Arduino IDE) | **In uso dal 17 nov 2026.** Come la 1.7.3, cambiano solo le soglie batteria, tarate sulle misure: `SOGLIA_BATT_MIN 295` (spegne a circa 9,6 V) e `SOGLIA_BATT_ON 332` (riaccende a circa 10,8 V). Procedura di taratura nel commento iniziale e nel `README.md` della radice |
-| `attiny/OGN_Attiny_v1_7_3/OGN_Attiny_v1_7_3.ino` | ATtiny85 Digispark (Arduino IDE) | Come la 1.7.2, ma negli ultimi 3 minuti prima del taglio non legge il DS3231 (SCL a massa sveglia la RPi in halt). Da usare con `SCHEDULE=on` (halt a tramonto-90, taglio a tramonto-88) |
-| `attiny/OGN_Attiny_v1_7_2/OGN_Attiny_v1_7_2.ino` | ATtiny85 Digispark (Arduino IDE) | Soglie batteria per Li-ion 3S (R1 56k / R2 10k). Per LiFePO4 2S con partitore 20k/10k: `SOGLIA_BATT_MIN 310`, `SOGLIA_BATT_ON 330` |
 | `rpi-boot/calc_sunset.py` | `/boot/` sulla RPi | Tramonto, crontab e taglio relè (tetto 19:00 CEST) |
 | `rpi-boot/setup_cron.sh` | `/boot/` sulla RPi | Eseguito ad ogni avvio. Imposta `TS_AUTHKEY` con la TUA chiave Tailscale e **non pubblicarla** |
 | `rpi-boot/monitor_batteria.py` | `/boot/` sulla RPi | Lettura INA219 (pacco 3S, librerie Adafruit) |

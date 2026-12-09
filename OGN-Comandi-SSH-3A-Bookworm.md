@@ -27,7 +27,7 @@ sudo bash install.sh --pacco 3s-liion --schedule on
 sudo reboot
 ```
 - `--pacco 3s-liion` (default) o `2s-lifepo4`: profilo batteria per il comando `stato` e per `monitor_batteria`.
-- `--schedule on`: spegnimento serale al tramonto. Usalo solo con ATtiny v1.7.3 o successiva (ora v1.7.4) e DS3231 collegati; **senza** (`off`, default) la Pi non si spegne da sola.
+- `--schedule on`: spegnimento serale al tramonto. Usalo solo con ATtiny v1.7.3 o successiva (ora v1.7.5) e DS3231 collegati; **senza** (`off`, default) la Pi non si spegne da sola.
 - Installa gli script in `/usr/local/sbin/`, il servizio `ogn-boot-setup`, il comando `stato`, i log del DS3231, del BME280 e della batteria (cron in `/etc/cron.d/ogn-station`) e la rotazione dei log. Attiva I2C. Si può rilanciare: i file diversi vengono salvati come `.bak-AAAAMMGG-HHMM`.
 - **Non** installa OGN, non configura Wi-Fi e non tocca Tailscale: le chiavi restano a mano.
 - Dopo il riavvio, 3-4 minuti dopo: `stato` (riepilogo con verdetto).
@@ -128,7 +128,7 @@ tailscale status; tailscale ip
 Dopo una sostituzione della SD rimuovi il vecchio nodo dalla console Tailscale. Se una chiave di autenticazione è comparsa in una chat, **revocala** e generane una nuova. Le chiavi non vanno nei documenti né su GitHub.
 
 ## 7. SKETCH ATTINY (Digispark)
-- Versione corrente: `src/attiny/OGN_Attiny_v1_7_4/OGN_Attiny_v1_7_4.ino` (come la v1.7.3, con le soglie batteria tarate) (Digispark Default 16.5 MHz, libreria SoftI2CMaster).
+- Versione corrente: `src/attiny/OGN_Attiny_v1_7_5/OGN_Attiny_v1_7_5.ino` (soglie batteria tarate, `SOGLIA_BATT_ON 350`) (Digispark Default 16.5 MHz, libreria SoftI2CMaster).
 - **Da Windows** con il pacchetto "Digistump AVR Boards". Sul Mac Intel (macOS 13) il pacchetto Digispark non gira: il compilatore e lo strumento di caricamento sono a 32 bit, e ATTinyCore non si installa finché `drazzy.com` ha il certificato scaduto (`curl -sI https://drazzy.com/package_drazzy.com_index.json`).
 - Carica con il Digispark **scollegato** e inseriscilo quando compare "Plug in device now".
 

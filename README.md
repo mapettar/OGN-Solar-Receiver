@@ -114,7 +114,7 @@ In `/boot/firmware/config.txt` (e `sudo systemctl disable --now bluetooth hciuar
 
 | Percorso | Contenuto |
 |---|---|
-| `src/attiny/` | sketch del Digispark (v1.7.4, soglie tarate; v1.7.3 fino al 17 nov 2026) |
+| `src/attiny/` | sketch del Digispark (v1.7.5, soglie tarate; le versioni 1.7.2-1.7.4 e le diag sono nella cronologia di git) |
 | `src/rpi-bookworm/` | script per la Pi 3A+: `install.sh`, `ogn-boot-setup.sh` e servizio, `calc_sunset.py`, `monitor_batteria.py`, `stato_stazione.sh`, `bme280_log.py`, `ds3231_log.sh` |
 | `src/rpi-boot/` | script della versione originale (Pi 4) |
 | `OGN-Comandi-SSH-3A-Bookworm.md` | guida rapida per la 3A+: installazione, verifica, ripristino |
