@@ -23,10 +23,16 @@ def build_silk(B):
     t(27.5, 7.4, 'INA219 0x40 BATT', 0.9)
     row(24.4, 20, ['VIN', 'GND', 'SCL', 'SDA'])
     t(28.2, 15.9, 'BME280', 0.9)
-    row(20.1, 28.5, ['LV1', 'LV2', 'LV', 'GND', 'LV3', 'LV4'])
-    row(20.1, 39.3, ['HV1', 'HV2', 'HV', 'GND', 'HV3', 'HV4'])
-    t(26.5, 25.0, 'BSS138 (3V3 sopra)', 0.9)
-    t(23.5, 34.0, 'BSS138 (5V sotto)', 0.9)
+    if os.environ.get('BSS') == 'v16':
+        row(20.1, 28.5, ['HV1', 'HV2', 'HV', 'GND', 'HV3', 'HV4'])
+        row(20.1, 39.3, ['LV1', 'LV2', 'LV', 'GND', 'LV3', 'LV4'])
+        t(26.5, 25.0, 'BSS138 (5V sopra)', 0.9)
+        t(23.5, 34.0, 'BSS138 (3V3 sotto)', 0.9)
+    else:
+        row(20.1, 28.5, ['LV1', 'LV2', 'LV', 'GND', 'LV3', 'LV4'])
+        row(20.1, 39.3, ['HV1', 'HV2', 'HV', 'GND', 'HV3', 'HV4'])
+        t(26.5, 25.0, 'BSS138 (3V3 sopra)', 0.9)
+        t(23.5, 34.0, 'BSS138 (5V sotto)', 0.9)
     # --- connettori e fili
     for i, s in enumerate(['SCL', 'SDA', 'GND', '+PI']):
         t(26 + 2.54 * i, 49.15, s, 0.7)

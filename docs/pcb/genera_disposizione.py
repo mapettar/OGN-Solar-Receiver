@@ -63,8 +63,8 @@ rect(21, 19.2, 13, 1.6, fill="#e3f7e6", stroke="#55aa66", sw=1.5, dash="6 4")
 pads(24.4, 20, 4, ["VIN","GND","SCL","SDA"], horiz=True); txt(21, 18.8, "BME280 (13×11 mm)", 12, w="bold", col="#2a7a3a")
 # BSS138
 rect(18.3, 26.9, 16, 14, fill="#fbf6d8", stroke="#bba833", sw=1.5, dash="6 4")
-pads(20.1, 28.5, 6, ["LV1","LV2","LV","GND","LV3","LV4"], horiz=True)
-pads(20.1, 39.3, 6, ["HV1","HV2","HV","GND","HV3","HV4"], horiz=True, sq=False)
+pads(20.1, 28.5, 6, ["HV1","HV2","HV","GND","HV3","HV4"], horiz=True)
+pads(20.1, 39.3, 6, ["LV1","LV2","LV","GND","LV3","LV4"], horiz=True, sq=False)
 txt(18.3, 26.2, "BSS138 16×14 mm, 2 strip 1×6 a 10,8 mm", 12, w="bold", col="#8a7a10")
 # terminali e pad
 rect(14, 41.5, 7.5, 7.5, fill="#fdebd8", stroke="#c97a30", sw=2); txt(14.4, 45.5, "U1 morsetto", 11); txt(14.4, 47, "3,5 mm, 2 poli", 10)

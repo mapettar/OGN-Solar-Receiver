@@ -3,6 +3,7 @@
 import sys, math, json, os
 PACCO_V15 = os.environ.get('PACCO') == 'v15'   # v1.5: pad PAN+ tolto, PACCO+ al suo posto (in alto)
 PACCO_V14 = os.environ.get('PACCO') == 'v14'   # v1.4: pad PACCO+ fuori dall'ingombro del CN3722
+BSS_V16 = os.environ.get('BSS') == 'v16'       # v1.6: righe del BSS138 scambiate (HV sopra, LV sotto, come sul modulo)
 from lib import *
 
 B = Board()
@@ -21,8 +22,14 @@ P('X2', 'DS3231', 'Strip1x6', 9, 30.15, fp_hdr(6, False, sq=(6,)), {1: 'GND', 2:
 P('X5', 'INA219 0x41', 'Strip1x6', 21.15, 6, fp_hdr(6, True), {1: '+3V3', 2: 'GND', 3: 'SCL3V', 4: 'SDA3V', 5: 'VBATT', 6: 'CHG'})
 P('X4', 'INA219 0x40', 'Strip1x6', 21.15, 13, fp_hdr(6, True), {1: '+3V3', 2: 'GND', 3: 'SCL3V', 4: 'SDA3V', 5: 'JS_A', 6: 'VBATT'})
 P('X6', 'BME280', 'Strip1x4', 24.4, 20, fp_hdr(4, True), {1: '+3V3', 2: 'GND', 3: 'SCL3V', 4: 'SDA3V'})
-P('X3A', 'BSS138 LV', 'Strip1x6', 20.1, 28.5, fp_hdr(6, True), {1: 'SDA3V', 2: 'SCL3V', 3: '+3V3', 4: 'GND'})
-P('X3B', 'BSS138 HV', 'Strip1x6', 20.1, 39.3, fp_hdr(6, True), {1: 'SDA5V', 2: 'SCL5V', 3: '+5V', 4: 'GND'})
+_LV = {1: 'SDA3V', 2: 'SCL3V', 3: '+3V3', 4: 'GND'}
+_HV = {1: 'SDA5V', 2: 'SCL5V', 3: '+5V', 4: 'GND'}
+if BSS_V16:   # modulo visto dal lato componenti: fila HV in alto, fila LV in basso, pin 1 a sinistra
+    P('X3A', 'BSS138 HV', 'Strip1x6', 20.1, 28.5, fp_hdr(6, True), _HV)
+    P('X3B', 'BSS138 LV', 'Strip1x6', 20.1, 39.3, fp_hdr(6, True), _LV)
+else:
+    P('X3A', 'BSS138 LV', 'Strip1x6', 20.1, 28.5, fp_hdr(6, True), _LV)
+    P('X3B', 'BSS138 HV', 'Strip1x6', 20.1, 39.3, fp_hdr(6, True), _HV)
 P('J3', 'PI', 'Pad1x4', 26, 47.5, fp_hdr(4, True, pad=2.0, drill=1.1), {1: 'SCL_PI', 2: 'SDA_PI', 3: 'GND', 4: '+PI'})
 P('U1', 'MINI560', 'Term2', 16.25, 45.25, fp_term2(), {1: '+5V', 2: 'GND'})
 P('JS1', 'SW', 'Pad', 15.2, 17.8, fp_wirepad(2.0, 1.1), {1: 'JS_A'})

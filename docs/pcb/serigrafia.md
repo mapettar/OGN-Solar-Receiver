@@ -9,7 +9,7 @@ Il layer è quello superiore (lato componenti). Niente serigrafia sopra i pad.
 |---|---|---|---|
 | X1 | DIGISPARK | P0/SDA, P1, P2, P3/SCL, P4, P5 | quadrato = P0; scritta USB sul lato del connettore |
 | X2 | DS3231 | GND, VCC, SDA, SCL, SQW, 32K | quadrato in basso = 32K; indicare "BATT" sul lato portabatteria |
-| X3 | BSS138 | LV1 LV2 LV GND LV3 LV4 / HV1 HV2 HV GND HV3 HV4 | scrivere "LV 3V3" e "HV 5V" sui due lati |
+| X3 | BSS138 | HV1 HV2 HV GND HV3 HV4 (alto) / LV1 LV2 LV GND LV3 LV4 (basso) | scrivere "HV 5V" sulla fila in alto e "LV 3V3" su quella in basso (v1.6; v1.3/v1.5: invertite) |
 | X4 | INA 0x40 BATT | Vcc Gnd Scl Sda Vin- Vin+ | scrivere "0x40" |
 | X5 | INA 0x41 CARICA | Vcc Gnd Scl Sda Vin- Vin+ | scrivere "0x41" |
 | X6 | BME280 | VIN GND SCL SDA | |

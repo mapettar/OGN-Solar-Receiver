@@ -112,40 +112,40 @@
 <rect x="446.0" y="628.0" width="320.0" height="280.0" rx="0" fill="#fbf6d8" stroke="#bba833" stroke-width="1.5" stroke-dasharray="6 4"/>
 <rect x="465.0" y="643.0" width="34.0" height="34.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="482.0" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="482.0" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV1</text>
+<text x="482.0" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV1</text>
 <circle cx="532.8" cy="660.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="532.8" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="532.8" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV2</text>
+<text x="532.8" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV2</text>
 <circle cx="583.6" cy="660.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="583.6" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="583.6" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV</text>
+<text x="583.6" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV</text>
 <circle cx="634.4" cy="660.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="634.4" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
 <text x="634.4" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">GND</text>
 <circle cx="685.2" cy="660.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="685.2" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="685.2" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV3</text>
+<text x="685.2" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV3</text>
 <circle cx="736.0" cy="660.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="736.0" cy="660.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="736.0" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV4</text>
+<text x="736.0" y="700.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV4</text>
 <circle cx="482.0" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="482.0" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="482.0" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV1</text>
+<text x="482.0" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV1</text>
 <circle cx="532.8" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="532.8" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="532.8" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV2</text>
+<text x="532.8" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV2</text>
 <circle cx="583.6" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="583.6" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="583.6" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV</text>
+<text x="583.6" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV</text>
 <circle cx="634.4" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="634.4" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
 <text x="634.4" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">GND</text>
 <circle cx="685.2" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="685.2" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="685.2" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV3</text>
+<text x="685.2" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV3</text>
 <circle cx="736.0" cy="876.0" r="17.0" fill="#ffe9a8" stroke="#a06000" stroke-width="2"/>
 <circle cx="736.0" cy="876.0" r="9.0" fill="#fff" stroke="#a06000" stroke-width="1.5"/>
-<text x="736.0" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">HV4</text>
+<text x="736.0" y="916.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="middle" font-weight="normal" font-style="normal">LV4</text>
 <text x="446.0" y="614.0" font-family="Helvetica,Arial,sans-serif" font-size="12" fill="#8a7a10" text-anchor="start" font-weight="bold" font-style="normal">BSS138 16×14 mm, 2 strip 1×6 a 10,8 mm</text>
 <rect x="360.0" y="920.0" width="150.0" height="150.0" rx="0" fill="#fdebd8" stroke="#c97a30" stroke-width="2"/>
 <text x="368.0" y="1000.0" font-family="Helvetica,Arial,sans-serif" font-size="11" fill="#222" text-anchor="start" font-weight="normal" font-style="normal">U1 morsetto</text>

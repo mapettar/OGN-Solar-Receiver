@@ -168,10 +168,13 @@ def render(az, el, name, S=22, labels=None):
                 d.rounded_rectangle([bx0, ly, bx0 + tw + 16, ly + 42], radius=8, fill=(255, 255, 255), outline=(90, 90, 90), width=2)
                 d.text((bx0 + 8, ly + 3), txt, fill=(20, 20, 20), font=FONT)
                 d.ellipse([u - 6, v - 6, u + 6, v + 6], fill=(220, 40, 40))
-    d.text((40, 30), 'PCB MCucco OGN Solar v1.3 (80 x 50 mm): vista 3D con i componenti montati', fill=(20, 20, 20), font=FONTB)
+    d.text((40, 30), 'PCB MCucco OGN Solar %s (80 x 50 mm): vista 3D con i componenti montati' % VER, fill=(20, 20, 20), font=FONTB)
     d.text((40, 80), 'Quote dei moduli indicative; cavi (pacco, pannello, Mini560, Pi) non disegnati.', fill=(90, 90, 90), font=FONT)
     img.save(name)
 
+import os
+VER = 'v1.6' if os.environ.get('BSS') == 'v16' else ('v1.5' if os.environ.get('PACCO') == 'v15' else 'v1.3')
+PACCO_LAB = ('PACCO+ (pad in alto)', (44.35, 3.95, 1.6)) if os.environ.get('PACCO') == 'v15' else ('PACCO+ (v1.3, sotto il CN3722)', (77.5, 32.0, 1.6))
 LAB = [
     ('INA219 0x41 CARICA (saldato)', (27.5, 6.0, 20)), ('INA219 0x40 BATT (saldato)', (27.5, 13.0, 20)),
     ('BME280 (saldato)', (28.2, 20.0, 12)), ('BSS138 (saldato)', (26.3, 33.9, 5)),
@@ -180,7 +183,7 @@ LAB = [
     ('U2 MCP1700', (39.0, 24.5, 6.5)), ('Q2 BC547', (44.5, 24.5, 6.5)),
     ('Q1 AO3401A', (36.0, 43.8, 3)), ('D1 SS14', (31.0, 44.0, 4)), ('D2 SMAJ5.0A', (41.0, 48.0, 4)),
     ('F1 PTC 2A', (42.0, 44.2, 3.5)), ('U1 morsetto 5V (Mini560)', (17.75, 45.25, 10)),
-    ('PACCO+ (v1.3, sotto il CN3722)', (77.5, 32.0, 1.6)),
+    PACCO_LAB,
 ]
 if __name__ == '__main__':
     build_scene()

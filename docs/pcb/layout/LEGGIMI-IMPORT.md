@@ -18,4 +18,4 @@ Import: EasyEDA Pro -> File -> Apri/Import -> KiCad -> scegli lo zip.
 `python3 build.py && python3 export.py` (richiede shapely, numpy, matplotlib). Piazzamento in `placement.py`, serigrafia in `silk.py`.
 
 ## Varianti
-`PACCO=v15 python3 build.py && PACCO=v15 python3 export.py && PACCO=v15 python3 recheck.py` genera la v1.5 (pad PAN+ tolto, PACCO+ in alto). Senza la variabile si ottiene la v1.3 (ordinata).
+`PACCO=v15 BSS=v16 python3 build.py && PACCO=v15 BSS=v16 python3 export.py && PACCO=v15 BSS=v16 python3 recheck.py` genera la v1.6 (pad PAN+ tolto, PACCO+ in alto, righe del BSS138 scambiate: HV sopra, LV sotto). Solo `PACCO=v15` dà la v1.5 (BSS138 come nella v1.3). Senza la variabile si ottiene la v1.3 (ordinata).
