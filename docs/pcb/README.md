@@ -22,3 +22,6 @@ Scheda per la stazione OGN solare: traslatore BSS138, due INA219, BME280, CN3722
 - `bom-jlcpcb.csv`, `bom-jlcpcb-LEGGIMI.md` (13 voci SMD con codici LCSC; i moduli e i THT si saldano a mano)
 - `layout/` generatore Python (`build.py`, `export.py`, `recheck.py`...); `PACCO=v15 python3 build.py && PACCO=v15 python3 export.py` genera la v1.5
 - Rotazioni da correggere nel PickAndPlace per JLCPCB: Q1 180°, R1, R2, R3, R4, C2 90° (EasyEDA riporta 0° per tutti)
+
+## Vista 3D (promemoria per il montaggio v1.3)
+`3d/pcb3d-v1.3-vista1.png` e `vista2.png`: scheda con i componenti montati (moduli INA219 e BME280 saldati, BSS138 piatto, Digispark e DS3231 su zoccolo, CN3722 sollevato). Quote dei moduli indicative, cavi non disegnati. Generate da `layout/texture3d.py` + `layout/render3d.py`.
