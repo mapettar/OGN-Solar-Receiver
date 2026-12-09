@@ -8,8 +8,8 @@ Reti: +5V (sempre attivo, da Mini560), +PI (commutata dal MOSFET), +3V3 (LDO su 
 |---|---|---|
 | U1 | unica morsettiera vera (3,5 o 5,08 mm), 2 poli | 1=+5V, 2=GND (dal Mini560) |
 | X7 CN3722 (HW-854, 4 fori) | BAT+ = rete CHG (uscita del caricabatterie → Vin+ dell'INA 0x41), BAT−=GND, IN+ = PAN+ (diretto dal pannello), IN−=GND |
-| (pacco) | cavo P+ saldato sul pad PACCO+ (v1.3 ordinata: x 77,5 / y 32 mm, SOTTO il CN3722 sollevato, saldare il cavo prima del modulo; v1.4: x 47,4 / y 36,5 mm, fuori dal modulo; rete VBATT, = Vin− dell'INA 0x41, Vin+ dell'INA 0x40, partitore R1); cavo P− sul foro BAT− del CN3722; nessuna morsettiera |
-| PAN+ / pad | pad grande (foro 1,6 mm) per il cavo + del pannello → diretto su IN+ del CN3722 (v1.3: l'INA 0x41 ora misura la carica sull'uscita BAT+, non il pannello). Il cavo − del pannello va sul foro IN− del CN3722 |
+| (pacco) | cavo P+ saldato sul pad PACCO+ (v1.5: x 44,35 / y 3,95 mm, in alto, fuori dal modulo CN3722; la v1.3 ordinata ha il pad a x 77,5 / y 32 mm, sotto il modulo); rete VBATT, = Vin− dell'INA 0x41, Vin+ dell'INA 0x40, partitore R1); cavo P− sul foro BAT− del CN3722; nessuna morsettiera |
+| PAN+ (v1.5) | pad tolto: il cavo + del pannello si salda direttamente sul foro IN+ del CN3722 (v1.3: pad PAN+ in alto, pista inferiore fino a IN+) |
 | JS | 2 pin 2,54 mm + ponticello (interruttore generale): pin A = Vin− dell'INA 0x40, pin B = pad MINI560_IN+ dove si salda il filo verso l'ingresso del Mini560 (fuori scheda) |
 | R1 | 56k | VBATT (P+ del pacco) – NODO_BATT |
 | R2 | 10k | NODO_BATT – GND |

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Costruisce il layout MCucco. Uso: python3 build.py"""
 import sys, math, json, os
+PACCO_V15 = os.environ.get('PACCO') == 'v15'   # v1.5: pad PAN+ tolto, PACCO+ al suo posto (in alto)
 PACCO_V14 = os.environ.get('PACCO') == 'v14'   # v1.4: pad PACCO+ fuori dall'ingombro del CN3722
 from lib import *
 
@@ -27,12 +28,13 @@ P('U1', 'MINI560', 'Term2', 16.25, 45.25, fp_term2(), {1: '+5V', 2: 'GND'})
 P('JS1', 'SW', 'Pad', 15.2, 17.8, fp_wirepad(2.0, 1.1), {1: 'JS_A'})
 P('JS2', 'SW', 'Pad', 15.2, 20.34, fp_wirepad(2.0, 1.1), {1: 'MINI_IN'})
 P('W1', 'MINI560_IN+', 'Pad', 18.9, 20.34, fp_wirepad(2.4, 1.3), {1: 'MINI_IN'})
-P('W2', 'PAN+', 'Pad', 44.35, 3.95, fp_wirepad(3.2, 1.6), {1: 'PAN+'})
+if not PACCO_V15:
+    P('W2', 'PAN+', 'Pad', 44.35, 3.95, fp_wirepad(3.2, 1.6), {1: 'PAN+'})
 P('W3', 'VCC85', 'Pad', 14.2, 3.3, fp_wirepad(2.0, 1.1), {1: 'VCC85'})
 P('W4', 'GND', 'Pad', 16.8, 3.3, fp_wirepad(2.0, 1.1), {1: 'GND'})
 # CN3722: fori per i 4 fili rigidi (+ cavi)
 P('X7A', 'BAT+', 'CNhole', 77.5, 21.2, ([(1, 0, 0, 3.0, 3.0, 'circle', 1.6, False)], []), {1: 'CHG'})
-P('W5', 'PACCO+', 'Pad', *((47.4, 36.5) if PACCO_V14 else (77.5, 32.0)), fp_wirepad(3.2, 1.6), {1: 'VBATT'})
+P('W5', 'PACCO+', 'Pad', *((44.35, 3.95) if PACCO_V15 else (47.4, 36.5) if PACCO_V14 else (77.5, 32.0)), fp_wirepad(3.2, 1.6), {1: 'VBATT'})
 P('X7B', 'BAT-', 'CNslot', 77.5, 26.3, ([(1, 0, 0, 3.0, 3.6, 'oval', (1.6, 2.2), False)], []), {1: 'GND'})
 P('X7C', 'IN+', 'CNhole', 55.5, 42.8, ([(1, 0, 0, 3.0, 3.0, 'circle', 1.6, False)], []), {1: 'PAN+'})
 P('X7D', 'IN-', 'CNslot', 60.6, 42.8, ([(1, 0, 0, 3.6, 3.0, 'oval', (2.2, 1.6), False)], []), {1: 'GND'})

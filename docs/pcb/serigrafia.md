@@ -21,7 +21,7 @@ Il layer è quello superiore (lato componenti). Niente serigrafia sopra i pad.
 | U1 | "MINI560 IN+ / GND" sul morsetto, polo + marcato "+" |
 | J3 | "PI": SCL(5) SDA(3) GND(6) +PI(2/4) – scrivere anche il numero del pin della Pi |
 | JS | "SW" (2 pin + ponticello: chiuso = ON) |
-| PAN+ | "PAN +" |
+| (v1.5) PAN+ | pad tolto | il cavo + del pannello va sul foro IN+ del CN3722 |
 | VCC85 / GND | "VCC85" "GND" pad verso Digispark |
 | BATT | "BAT+" sul foro del pacco (P+) |
 
@@ -69,9 +69,9 @@ Questi testi sono OBBLIGATORI, grandi (>= 1,2 mm), vicino al pad e mai coperti d
 |---|---|---|
 | U1 morsetto | "MINI560 +" e "MINI560 -" | dal Mini560 (+5V entrata) |
 | J3 (4 pad) | "SCL 5", "SDA 3", "GND 6", "+PI 2/4" (numeri = pin GPIO della Pi) | verso la Pi, 24 AWG o più grosso per +PI e GND |
-| PAN+ | "PAN +  (dal pannello)" | dal + pannello solare, va diretto a IN+ del CN3722 |
+| (v1.5) PAN+ | pad tolto | il cavo + del pannello va sul foro IN+ del CN3722 |
 | BAT+ (foro CN3722) | "BAT+" | uscita CN3722 → INA 0x41 Vin+ (NON il pacco) |
-| PACCO+ (pad) | "PACCO +" | + pacco batteria |
+| PACCO+ (pad, v1.5 in alto) | "PACCO +" | + pacco batteria |
 | BAT- (foro CN3722) | "BAT- pacco" | - pacco batteria |
 | IN+ / IN- (fori CN3722) | "IN+ pann" / "IN- GND" | ingresso pannello |
 | VCC85 / GND | "5V DIGI" / "GND" | fili al Digispark |

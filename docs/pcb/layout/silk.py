@@ -35,10 +35,12 @@ def build_silk(B):
     t(18.0, 41.3, 'MINI560 IN', 0.8)
     t(12.2, 19.1, 'SW', 0.8, 90)
     t(18.9, 22.6, 'MINI IN+', 0.8)
-    t(44.35, 6.6, 'PAN +', 0.9)
+    t(44.35, 6.6, 'PACCO +' if os.environ.get('PACCO') == 'v15' else 'PAN +', 0.9)
     t(14.2, 1.4, '5V', 0.8); t(16.8, 1.4, 'GND', 0.8); t(15.5, 5.6, 'DIGISPARK', 0.7)
     
-    t(72.6, 21.2, 'BAT+', 0.9); t(72.6, 26.3, 'BAT-', 0.9); t(*((47.4, 33.6) if os.environ.get('PACCO') == 'v14' else (71.5, 32.0)), 'PACCO +', 0.9)
+    t(72.6, 21.2, 'BAT+', 0.9); t(72.6, 26.3, 'BAT-', 0.9)
+    if os.environ.get('PACCO') != 'v15':
+        t(*((47.4, 33.6) if os.environ.get('PACCO') == 'v14' else (71.5, 32.0)), 'PACCO +', 0.9)
     t(55.5, 45.4, 'IN+', 0.9); t(60.6, 45.4, 'IN-', 0.9)
     t(64.0, 12.0, 'CN3722 HW-854 (sollevato)', 1.0)
     # --- THT saldati a mano

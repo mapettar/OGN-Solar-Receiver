@@ -69,8 +69,7 @@ txt(18.3, 26.2, "BSS138 16×14 mm, 2 strip 1×6 a 10,8 mm", 12, w="bold", col="#
 # terminali e pad
 rect(14, 41.5, 7.5, 7.5, fill="#fdebd8", stroke="#c97a30", sw=2); txt(14.4, 45.5, "U1 morsetto", 11); txt(14.4, 47, "3,5 mm, 2 poli", 10)
 pads(26, 47.5, 4, ["SCL","SDA","GND","+PI"], horiz=True, size=1.9); txt(26, 45.7, "J3 → Pi (4 pin 2,54 mm)", 11)
-rect(43.4, 3.0, 1.9, 1.9, fill="#ffe9a8", stroke="#a06000"); txt(40.2, 2.4, "PAN+ pad", 11)
-rect(76.7, 31.1, 1.9, 1.9, fill="#ffe9a8", stroke="#a06000"); txt(66.5, 31.6, "PACCO+ pad", 11)
+rect(43.4, 3.0, 1.9, 1.9, fill="#ffe9a8", stroke="#a06000"); txt(40.2, 2.4, "PACCO+ pad", 11)
 circ(15.2, 17.8, 1.7, fill="#ffe9a8"); circ(15.2, 20.3, 1.7, fill="#ffe9a8"); txt(13, 23.2, "JS: 2 pin + ponticello", 10)
 rect(17.5, 16.9, 1.7, 1.7, fill="#ffe9a8", stroke="#a06000"); txt(19.6, 18.2, "MINI560_IN+", 10)
 txt(12.8, 6.3, "VCC85/GND: fili al Digispark", 9)

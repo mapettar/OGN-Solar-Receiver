@@ -99,7 +99,7 @@ def pin(x, y, name, side, color="#333"):
 # ------------------------------------------------------------------ sfondo
 add(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">')
 add(f'<rect width="{W}" height="{H}" fill="white"/>')
-text(40, 38, "Schema di collegamento stazione OGN MCucco — nuovo PCB 80×50 mm (v1.3)", 30, weight="bold")
+text(40, 38, "Schema di collegamento stazione OGN MCucco — nuovo PCB 80×50 mm (v1.5)", 30, weight="bold")
 text(40, 66, "Tutti i simboli di massa (GND) sono collegati tra loro. Stessa etichetta colorata = stessa rete. Linee che si scavalcano con un ponte NON sono collegate.", 18, color="#555", style="italic")
 
 # cornice PCB
@@ -118,9 +118,8 @@ gnd(300, 666); gnd(300, 751); gnd(300, 426)
 # ------------------------------------------------------------------ pannello -> CN3722 ; BAT+ -> INA 0x41 -> pacco
 box(520, 205, 260, 115, "INA219  0x41", ["CARICA (A0 chiuso)", "strip 1×6, 25×22 mm"], fill="#e3f0fb")
 pin(520, 262, "Vin−", "l"); pin(780, 262, "Vin+", "r")
-add('<rect x="430" y="178" width="26" height="26" fill="#ffe9a8" stroke="#a06000" stroke-width="3"/>')
-text(443, 225, "PAN+", 16, anchor="middle"); text(443, 244, "pad", 14, anchor="middle")
-wire([(300, 180), (430, 191)], C["pwr"]); wire([(456, 191), (1000, 190)], C["pwr"])
+wire([(300, 180), (1000, 190)], C["pwr"])
+text(560, 172, "+ pannello: cavo saldato sul foro IN+", 16, color=C["pwr"])
 box(1000, 130, 380, 250, "CN3722 HW-854", ["MPPT 3S, 45×31 mm", "4 spezzoni di filo + vite"], fill="#fde5e5", subtop=True)
 pin(1000, 190, "IN+", "l"); pin(1000, 330, "IN−", "l"); pin(1120, 380, "BAT+", "b"); pin(1300, 380, "BAT−", "b")
 wire([(300, 205), (360, 205), (360, 330), (1000, 330)], C["pwr"])
@@ -275,7 +274,7 @@ for i, (col, name) in enumerate(((C["v5"], "+5V sempre attivo (Mini560)"), (C["p
                                   (C["v33"], "+3V3 (LDO su scheda)"), (C["sda"], "SDA"), (C["scl"], "SCL"), (C["p1"], "P1: comando MOSFET"))):
     add(f'<rect x="1700" y="{640 + i*30}" width="40" height="8" fill="{col}"/>'); text(1755, 650 + i * 30, name, 17)
 text(1700, 850, "Pad / fori sul PCB (da saldare, non morsettiere):", 17, weight="bold")
-for i, t in enumerate(("PAN+ (cavo + pannello)", "PACCO+ (cavo + del pacco)", "MINI560_IN+ (filo verso il Mini560)", "BAT+, BAT−, IN−, IN+ (fori del CN3722)", "J3: un pad da 4 pin (SCL, SDA, GND, +PI)", "Unica morsettiera: U1 (+5V e GND dal Mini560)")):
+for i, t in enumerate(("PACCO+ (cavo + del pacco)", "MINI560_IN+ (filo verso il Mini560)", "BAT+, BAT−, IN−, IN+ (fori del CN3722)", "J3: un pad da 4 pin (SCL, SDA, GND, +PI)", "Unica morsettiera: U1 (+5V e GND dal Mini560)")):
     text(1700, 878 + i * 24, "• " + t, 16)
 
 add("</svg>")
